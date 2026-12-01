@@ -8,6 +8,20 @@
    stat counts this instead of the big title in `country`. */
 const TRIPS = [
   {
+    slug: "peru/",
+    status: "planning",
+    country: "Peru",
+    local: "Perú",
+    flag: "🇵🇪",
+    title: "Lima Pokémon Special trip",
+    start: "2027-04-20",
+    end: "2027-04-28",
+    cities: ["Sacred Valley", "Machu Picchu", "Cusco", "Lima ⚡", "Huacachina"],
+    vibes: ["⚡ Lima Special", "🏔️ Machu Picchu", "🏜️ Dune buggies", "🐟 Ceviche + Central"],
+    cover: "linear-gradient(150deg, #f2b134 0%, #d91023 42%, #5b1230 72%, #1d2b53 100%)",
+    emoji: ["🦙", "🏔️", "⚡", "🌶️"],
+  },
+  {
     slug: "denver-dallas/",
     status: "planning",
     country: "Denver",

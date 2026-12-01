@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2a0f1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ian × Perú" />
+  <title>Perú 2027 · Lima Special trip</title>
+  <link rel="icon" href="../icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #2a0f1c; --bg2: #7a1f3d; --card: #3a1626; --ink: #fff6ee; --muted: #e2c3cc;
+      --red: #d91023; --gold: #f2b134; --sky: #8fd3f0; --line: rgba(255,255,255,.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) { --bg: #fff7f0; --bg2: #ffd6cf; --card: #ffffff; --ink: #2d1018; --muted: #7d5a63; --line: rgba(60,15,25,.12); }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font: 16px/1.5 "Nunito", system-ui, sans-serif;
+      background-image: radial-gradient(90% 45% at 50% 0%, var(--bg2), transparent 70%); background-repeat: no-repeat;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 48px; }
+    a { color: inherit; }
+    .back { display: inline-block; margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); text-decoration: none; font-weight: 800; font-size: 14px; }
+
+    /* hero: Andes at sunrise, Huayna Picchu silhouette, a few sparks */
+    .hero {
+      position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 30px; color: #fff; isolation: isolate;
+      background: linear-gradient(180deg, #1d2b53 0%, #5b1230 38%, #d91023 72%, #f2b134 100%);
+      box-shadow: 0 18px 40px rgba(0,0,0,.3); outline: 2px dashed rgba(255,255,255,.5); outline-offset: -9px;
+    }
+    .hero .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff; color: #a10d1c; font: 800 11px/1.2 "Nunito", sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+    .hero h1 { margin: 12px 0 4px; font: 700 clamp(32px, 9vw, 44px)/1.05 "Fredoka", sans-serif; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+    .hero p { margin: 6px 0 0; opacity: .95; max-width: 32em; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+    .hero .count { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.28); font: 800 13px/1.2 "Nunito", sans-serif; }
+    .hero .peaks { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: -1; opacity: .6; }
+    .hero .stars span { position: absolute; z-index: -1; color: #ffe27a; animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .25; transform: scale(.8); } }
+
+    h2 { margin: 28px 2px 10px; font: 700 21px/1.15 "Fredoka", sans-serif; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+    .card + .card { margin-top: 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13.5px; }
+
+    .event { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+    .event .big { font-size: 46px; line-height: 1; }
+    .event b { font: 700 19px/1.2 "Fredoka", sans-serif; display: block; }
+    .chip { display: inline-block; margin: 6px 6px 0 0; padding: 4px 10px; border-radius: 999px; font: 800 12px/1.3 "Nunito", sans-serif; }
+    .chip.ok { background: #7cf2c4; color: #0b3326; }
+    .chip.tbd { background: var(--gold); color: #3a1a00; }
+    .chip.poke { background: #ffcb05; color: #1d2a8f; }
+
+    .daynav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 420px) { .daynav { grid-template-columns: repeat(4, 1fr); } }
+    .daynav a { text-decoration: none; }
+    .day { border-radius: 16px; padding: 10px; border: 2px dashed var(--line); min-height: 92px; display: block; }
+    .day .d { font: 800 11px/1.2 "Nunito", sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+    .day .n { font: 700 15px/1.2 "Fredoka", sans-serif; margin-top: 4px; }
+    .day .e { font-size: 20px; margin-top: 4px; }
+    .day.andes { border-style: solid; border-color: transparent; background: linear-gradient(160deg, #f2b134, #d91023); color: #2a0600; }
+    .day.andes .d { color: #5a1400; }
+    .day.poke { border-style: solid; border-color: transparent; background: linear-gradient(160deg, #ffcb05, #3d7bff); color: #101848; }
+    .day.poke .d { color: #1d2a8f; }
+
+    details.plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; scroll-margin-top: 12px; }
+    details.plan + details.plan { margin-top: 8px; }
+    details.plan summary { cursor: pointer; font: 700 17px/1.3 "Fredoka", sans-serif; list-style: none; position: relative; padding-right: 26px; }
+    details.plan summary::-webkit-details-marker { display: none; }
+    details.plan summary::after { content: "＋"; color: var(--muted); position: absolute; right: 0; top: 0; }
+    details.plan[open] summary::after { content: "－"; }
+    details.plan summary .sub { display: block; font: 700 13px/1.35 "Nunito", sans-serif; color: var(--muted); margin-top: 3px; }
+    details.plan .zone { display: inline-block; margin-top: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(242,177,52,.16); color: var(--gold); font: 800 11.5px/1.3 "Nunito", sans-serif; }
+    details.plan .alt { margin-top: 8px; padding: 8px 11px; border-radius: 12px; background: rgba(255,203,5,.12); font-size: 13.5px; }
+
+    .steps { list-style: none; margin: 8px 0 2px; padding: 0; }
+    .step { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 13px 0; border-top: 1px dashed var(--line); }
+    .step:first-child { border-top: 0; }
+    .step .tm { text-align: right; padding-top: 2px; font: 800 12.5px/1.25 "Nunito", sans-serif; color: var(--gold); }
+    .step .tm small { display: block; font-size: 10.5px; color: var(--muted); }
+    .step h3 { margin: 0; font: 700 16.5px/1.25 "Fredoka", sans-serif; }
+    .step .meal { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: rgba(124,242,196,.15); color: #7cf2c4; font: 800 11.5px/1.45 "Nunito", sans-serif; }
+    .step ol.how { margin: 7px 0 0; padding-left: 19px; font-size: 14.5px; }
+    .step ol.how li { margin: 3px 0; }
+    .step .note { margin-top: 7px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.06); font-size: 13.5px; }
+    .step .note.say { background: rgba(143,211,240,.12); }
+    .step .note.flirt { background: rgba(255,105,180,.13); }
+    .step .act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    .btn { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: 800 12.5px/1.3 "Nunito", sans-serif; text-decoration: none; cursor: pointer; }
+    .btn.go { background: var(--red); border-color: var(--red); color: #fff; }
+    .step.done { opacity: .5; }
+    .step.done h3 { text-decoration: line-through; }
+    .step.done .btn.tick { background: #7cf2c4; border-color: #7cf2c4; color: #0b3326; }
+
+    .todo { list-style: none; margin: 0; padding: 0; }
+    .todo li { display: flex; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--line); }
+    .todo li:first-child { border-top: 0; }
+    .todo .box { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; border: 2px solid var(--muted); }
+    .todo .ico { flex: none; width: 22px; text-align: center; }
+    .cost { display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--line); font-weight: 800; }
+    .leg { display: flex; align-items: center; gap: 10px; margin: 34px 2px 0; font: 800 12px/1.2 "Nunito", sans-serif; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+    .leg::after { content: ""; flex: 1; height: 2px; background: var(--line); border-radius: 2px; }
+    .foot { margin-top: 30px; text-align: center; color: var(--muted); font-size: 12.5px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) .step .meal { background: #dcf8ec; color: #0b6b47; }
+      :root:not([data-theme="dark"]) .step .tm { color: #b4410b; }
+      :root:not([data-theme="dark"]) .step .note { background: #fff1e6; }
+      :root:not([data-theme="dark"]) .step .note.say { background: #e6f5fc; }
+      :root:not([data-theme="dark"]) .step .note.flirt { background: #ffe6f2; }
+      :root:not([data-theme="dark"]) details.plan .zone { background: #ffe8cc; color: #9a3412; }
+      :root:not([data-theme="dark"]) details.plan .alt { background: #fff6cc; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">‹ All trips</a>
+
+    <section class="hero">
+      <div class="stars" aria-hidden="true">
+        <span style="left:8%;top:14%;font-size:14px">✦</span>
+        <span style="left:82%;top:20%;font-size:18px;animation-delay:-1s">⚡</span>
+        <span style="left:91%;top:8%;font-size:12px;animation-delay:-2s">✦</span>
+        <span style="left:66%;top:30%;font-size:10px;animation-delay:-.5s">✦</span>
+      </div>
+      <svg class="peaks" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 L0 44 L40 30 L70 38 L104 14 L132 26 L160 48 L196 52 L210 70 Z" fill="#3a0d1c" />
+        <path d="M190 70 L214 50 L246 46 L270 20 L286 6 L300 12 L316 34 L346 30 L372 44 L400 38 L400 70 Z" fill="#3a0d1c" />
+      </svg>
+      <span class="tag">✏️ In planning · nothing booked yet</span>
+      <h1>🇵🇪 Perú<br />⚡&nbsp;Lima Special</h1>
+      <p>Sacred Valley, Machu Picchu, Cusco, the Lima Pokémon Special Event, Huacachina's dunes and Lima's food scene. Tue Apr 20 – Tue Apr 27, 2027 (home Wed Apr 28).</p>
+      <span class="count" id="count"></span>
+    </section>
+
+    <h2>🎟️ The big things</h2>
+    <div class="card event">
+      <div class="big" aria-hidden="true">⚡</div>
+      <div>
+        <b>Lima Pokémon Special Event</b>
+        <div>Sat Apr 24 – Sun Apr 25 · Centro de Exposiciones Jockey, Av. Javier Prado Este s/n, Santiago de Surco</div>
+        <div class="small muted">TCG, VGC and Pokémon GO · Day 2 is Sunday</div>
+        <span class="chip tbd">Registration not open yet</span><span class="chip poke">Bring your deck ⚡</span>
+        <div class="small muted" style="margin-top:8px">Times, registration and rules aren't posted yet. The Saturday plan below uses placeholder times: swap them in when Play! Pokémon publishes the schedule.</div>
+      </div>
+    </div>
+    <div class="card event">
+      <div class="big" aria-hidden="true">🏔️</div>
+      <div>
+        <b>Machu Picchu · Circuit 2A</b>
+        <div>Thu Apr 22 · 10:00 AM entry slot · ~S/152 (about $45)</div>
+        <div class="small muted">The classic loop with the postcard viewpoint. Your ticket is tied to your passport, date, hour and route.</div>
+        <span class="chip tbd">2027 tickets not on sale yet</span>
+        <div class="small muted" style="margin-top:8px">Buy only on tuboleto.cultura.pe the day 2027 sales open. Book an official guide at the same time.</div>
+      </div>
+    </div>
+    <div class="card event">
+      <div class="big" aria-hidden="true">🏜️</div>
+      <div>
+        <b>Paracas + Huacachina day trip</b>
+        <div>Mon Apr 26 · ~5 AM pickup in Miraflores, back ~10 PM</div>
+        <div class="small muted">Ballestas Islands sea lions and penguins by boat, then dune buggies and sandboarding at the oasis</div>
+        <span class="chip tbd">Tour not booked</span>
+      </div>
+    </div>
+    <div class="card event">
+      <div class="big" aria-hidden="true">🌿</div>
+      <div>
+        <b>Central · lunch</b>
+        <div>Tue Apr 27 · 12:45 PM seating · Av. Pedro de Osma 301, Barranco</div>
+        <div class="small muted">Virgilio Martínez's tasting menu that walks Peru by altitude. Google 4.6. Closed Sundays.</div>
+        <span class="chip tbd">Reserve as soon as April opens</span>
+      </div>
+    </div>
+
+    <h2>🗓️ Eight days</h2>
+    <p class="small muted" style="margin:-4px 2px 10px">Tap a day to jump to it. Each stop has directions, a Maps button, the Spanish you'll need right there, and a ✓ to tick it off (saved on this phone).</p>
+    <nav class="daynav" id="daynav"></nav>
+
+    <div id="plan"></div>
+
+    <h2>✈️ Flights: ~$740–810 all in</h2>
+    <div class="card">
+      <div class="small muted" style="margin-bottom:6px">Expedia prices seen Dec 1, 2026 · all Basic fares: no changes on American, carry-on costs extra on SKY and JetSMART · prices will move</div>
+      <ul class="todo">
+        <li><span class="box"></span><span><b>Tue Apr 20 · American DCA → Miami → Lima</b><br>AA 3131 11:39 AM ET → AA 1307, lands 8:30 PM Lima time · 1h21 in Miami</span></li>
+        <li><span class="box"></span><span><b>Wed Apr 21 · SKY Lima → Cusco · $51.50</b><br>H2 5721 6:35 AM → 8:05 AM · add a carry-on (~$50): the Basic fare is a personal item only</span></li>
+        <li><span class="box"></span><span><b>Fri Apr 23 · JetSMART Cusco → Lima · $36.51</b><br>JA 7028 4:25 PM → 6:05 PM · add a carry-on (~$25)</span></li>
+        <li><span class="box"></span><span><b>Tue Apr 27 · American Lima → Miami → DCA</b><br>AA 988 11:45 PM → AA 1612, lands DCA 12:43 PM Wed Apr 28 · 3h21 in Miami</span></li>
+      </ul>
+      <div class="small muted" style="margin-top:6px">💡 The American round trip was $576–643 depending on the exact pairing (BWI legs were the cheapest). DCA both ways is shown because it's easiest from Tysons. Lima is 1 hour behind DC in April.</div>
+    </div>
+
+    <h2>🏨 Hotels: ~$680</h2>
+    <div class="card">
+      <ul class="todo">
+        <li><span class="box"></span><span><b>Lima airport · Wyndham Grand Costa del Sol Lima Airport</b> · Tue Apr 20 → Wed · 1 night · $183 on trivago · 9.4/10 · Google 4.5<br><span class="small muted">Inside the new terminal, upper-level walkway to Departures. Don't book the older "Costa del Sol Wyndham Lima Airport": it's by the old terminal and needs a shuttle.</span></span></li>
+        <li><span class="box"></span><span><b>Ollantaytambo · Hotel Tierra Inka Sacred Valley</b> · Wed Apr 21 → Thu · 1 night · $85 on Booking.com, breakfast + free cancellation · 9.2/10 · Google 4.7<br><span class="small muted">4 min to the plaza, short walk to the train. They arrange the airport pickup + Sacred Valley drive and pack breakfast for early trains.</span></span></li>
+        <li><span class="box"></span><span><b>Cusco · Novotel Cusco</b> · Calle San Agustín 239 · Thu Apr 22 → Fri · 1 night · $108 · 9.0/10 · Google 4.5<br><span class="small muted">Colonial courtyard 3 blocks from the Plaza de Armas. Walks: Museo del Pisco 2 min · Mama Africa 6 · Jack's Café 3 · Pachapapa 8</span></span></li>
+        <li><span class="box"></span><span><b>Lima · INNSiDE by Meliá Lima Miraflores</b> · Fri Apr 23 → Tue Apr 27 · 4 nights · $305 on Meliá.com, free cancellation · 9.4/10<br><span class="small muted">Right by Parque Kennedy. Walks: ValeTodo 5 min · Open Deck Bar 3 · Punto Azul 6 · Airport Express stop at Parque Kennedy 2</span></span></li>
+      </ul>
+      <div class="cost"><span>Known so far: flights + hotels</span><span>~$1,450</span></div>
+      <div class="small muted" style="margin-top:4px">Plus trains (~$60–130 each way), Machu Picchu + bus + guide, the Boleto Turístico (S/130), the Paracas tour (~$100–140), paragliding (~$55–85), Central and food.</div>
+    </div>
+
+    <h2>⛰️ Altitude + Machu Picchu rules</h2>
+    <div class="card">
+      <ul class="todo">
+        <li><span class="ico">⛰️</span><span><b>Sleep low first.</b> Ollantaytambo is 2,792 m (9,160 ft), Cusco about 3,400 m (11,150 ft). Landing in Cusco and going straight down to the Sacred Valley is the easy way in. Walk slowly, drink lots of water, try coca tea, and ask your doctor about altitude meds before you go.</span></li>
+        <li><span class="ico">🧳</span><span><b>One bag on the train.</b> PeruRail allows one backpack (8 kg) or one carry-on (12 kg). Pack the whole trip into a carry-on + small daypack. PeruRail stores extra bags free at Ollantaytambo (4:15 AM–9 PM) and Machu Picchu station (5 AM–10 PM).</span></li>
+        <li><span class="ico">🎒</span><span><b>Inside the ruins:</b> bags up to 40 × 35 × 20 cm only. Your passport has to match your ticket.</span></li>
+        <li><span class="ico">🌦️</span><span><b>Late April</b> is the tail of the rainy season in the Andes: rain jacket, warm layers for cold nights in Cusco. Lima is still warm.</span></li>
+        <li><span class="ico">🚂</span><span><b>January–April, every PeruRail trip to Cusco is "bimodal":</b> train to Ollantaytambo, then PeruRail's bus to Wanchaq station in Cusco. It's all one ticket.</span></li>
+      </ul>
+    </div>
+
+    <h2>🚆 Getting around (no taxis)</h2>
+    <div class="card">
+      <ul class="todo">
+        <li><span class="ico">🚇</span><span><b>DC Metro</b>: Silver Line + Blue Line to Reagan National. Coming home, Blue to Rosslyn and Silver to Tysons.</span></li>
+        <li><span class="ico">🚌</span><span><b>Airport Express Lima</b>: the official airport bus, from the counter by arrivals exits 2–3 to Miraflores (Larcomar, Av. Larco, Parque Kennedy). 55–90 min depending on traffic, every ~30 min. Reverse trip from the Parque Kennedy stop.</span></li>
+        <li><span class="ico">🚍</span><span><b>Metropolitano</b> (Lima's bus rapid transit on Paseo de la República): Miraflores ⇄ Centro, Barranco and the Estadio Nacional. Pay with a card from the station machines.</span></li>
+        <li><span class="ico">🔴</span><span><b>Corredor Azul + Corredor Rojo</b> to the tournament: blue buses up Av. Arequipa, change at Javier Prado to the red buses east toward La Molina. Google Maps' Transit tab shows the exact route live.</span></li>
+        <li><span class="ico">🚐</span><span><b>Cusco</b>: Tierra Inka's driver for the airport → Sacred Valley day, and Novotel's airport transfer on Friday. Cusco's city buses are slow, packed and have no room for luggage.</span></li>
+      </ul>
+    </div>
+
+    <h2>🪩 Nights out</h2>
+    <div class="card">
+      <div class="small muted" style="margin-bottom:4px">🏔️ Cusco · Thu Apr 22, all walkable from the Novotel</div>
+      <ul class="todo">
+        <li><span class="ico">🍸</span><span><b>Museo del Pisco</b> · Santa Catalina Ancha 398 · pisco cocktails and live music · Google 4.5</span></li>
+        <li><span class="ico">💃</span><span><b>Mama Africa</b> · Plaza de Armas · not officially gay but Cusco's most gay-friendly dance floor, open very late · Google 4.4</span></li>
+      </ul>
+      <div class="small muted" style="margin:12px 0 4px">🌊 Lima · Miraflores, walkable from INNSiDE</div>
+      <ul class="todo">
+        <li><span class="ico">🍹</span><span><b>Open Deck Bar</b> · Av. La Paz 580 · queer-friendly terrace bar, Fri–Sat till 2 AM, closed Sun · Google 4.7</span></li>
+        <li><span class="ico">🪩</span><span><b>ValeTodo DownTown</b> · Calle Los Pinos 172 · big gay club with several dance floors and drag shows, Fri + Sat · Google 4.1 · strict door: no bags, no caps</span></li>
+      </ul>
+      <div class="small muted" style="margin-top:8px">Peru is socially conservative: keep the PDA for the queer-friendly spots.</div>
+    </div>
+
+    <h2>✅ To book, in this order</h2>
+    <div class="card">
+      <ul class="todo">
+        <li><span class="box"></span><span><b>Lima Special registration</b> the day it opens (watch the Play! Pokémon events page)</span></li>
+        <li><span class="box"></span><span><b>Machu Picchu Circuit 2A, Thu Apr 22, 10 AM</b> on tuboleto.cultura.pe when 2027 sales open, plus an official guide</span></li>
+        <li><span class="box"></span><span><b>American flights</b> DCA ⇄ Lima (Apr 20 / Apr 27)</span></li>
+        <li><span class="box"></span><span><b>PeruRail</b>: Vistadome 7:05 AM Ollantaytambo → Machu Picchu, and the 3:20 PM bimodal Machu Picchu → Cusco (Wanchaq)</span></li>
+        <li><span class="box"></span><span><b>4 hotels</b> (Wyndham Grand, Tierra Inka, Novotel, INNSiDE)</span></li>
+        <li><span class="box"></span><span><b>Tierra Inka</b>: Cusco airport pickup 8:05 AM + Chinchero, Moray, Maras drive with drop-off at the hotel</span></li>
+        <li><span class="box"></span><span><b>SKY + JetSMART</b> with a carry-on each</span></li>
+        <li><span class="box"></span><span><b>Central</b> lunch, Tue Apr 27, 12:45 PM</span></li>
+        <li><span class="box"></span><span><b>Paracas + Huacachina</b> full-day tour from Miraflores, Mon Apr 26</span></li>
+        <li><span class="box"></span><span><b>Consettur bus</b> round trip at comprar.consettur.com (~$24)</span></li>
+        <li><span class="box"></span><span><b>Paragliding</b> Tue Apr 27 late morning (book the week of: it's weather-dependent)</span></li>
+        <li><span class="box"></span><span><b>Tables:</b> Morena Fri 12:15 PM · Pachapapa Thu 8:30 PM · Isolina Sun 1 PM</span></li>
+      </ul>
+    </div>
+
+    <h2>🎒 Pack</h2>
+    <div class="card">
+      <ul class="todo">
+        <li><span class="box"></span><span>Passport (Machu Picchu, trains, Boleto Turístico all check it)</span></li>
+        <li><span class="box"></span><span>One carry-on ≤ 12 kg + a daypack ≤ 40 × 35 × 20 cm</span></li>
+        <li><span class="box"></span><span>Deck, sleeves, deck box, playmat + a printed decklist ⚡</span></li>
+        <li><span class="box"></span><span>Rain jacket, warm layer, hat, sunscreen (strong Andes sun)</span></li>
+        <li><span class="box"></span><span>Comfy walking shoes for steep Inca steps</span></li>
+        <li><span class="box"></span><span>Some soles in cash for ticket booths, the Maras salt pans and small shops</span></li>
+        <li><span class="box"></span><span>Battery pack and cable · a going-out fit for Mama Africa and ValeTodo</span></li>
+      </ul>
+    </div>
+
+    <p class="foot">Plan built Dec 1, 2026 · meals are 4★+ on Google (Yelp + Apple Maps still to check) · Lima Special schedule not posted yet ⚡🦙</p>
+  </main>
+
+  <script>
+    (() => {
+      const maps = (place, mode) =>
+        "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place) + "&travelmode=" + (mode || "walking");
+
+      const FLIRT = [
+        ["¿Vienes seguido por aquí?", "Do you come here often?"],
+        ["¿Te invito un trago?", "Can I buy you a drink?"],
+        ["Estás guapísimo.", "You look really handsome."],
+        ["¿Bailamos?", "Wanna dance?"],
+        ["¡Qué bacán!", "So cool! (Peruvian slang)"],
+        ["¿Me pasas tu Insta?", "Can I get your Insta?"],
+      ];
+
+      const DAYS = [
+        {
+          id: "d1", date: [2027, 3, 20], e: "🛫", k: "", nav: "Fly out", leg: "🛫 Getting there",
+          title: "¡Vamos a Perú!",
+          sub: "Late-morning flight via Miami, sleep steps from the gate.",
+          zone: "DC (EDT) → Lima (PET, 1 hour behind DC)",
+          steps: [
+            { t: "8:00 AM", z: "ET", e: "🥣", title: "Breakfast at home",
+              how: ["Eat, then pack: one carry-on ≤ 12 kg (26 lb) + a small daypack", "That's the PeruRail limit on Thursday, so it's the limit for the whole trip"],
+              tip: "Passport in your daypack: Machu Picchu, the trains and the Boleto Turístico all check it." },
+            { t: "9:30 AM", z: "ET", e: "🚇", title: "Metro to Reagan National (DCA)", place: "Ronald Reagan Washington National Airport", mode: "transit",
+              how: ["Silver Line from your Tysons stop toward Downtown Largo", "Change at Rosslyn to a Blue Line train toward Franconia-Springfield", "Ride to Ronald Reagan Washington National Airport"],
+              tip: "Aim to be at the airport by ~10:15 AM." },
+            { t: "11:39 AM", z: "ET", e: "✈️", title: "American DCA → Miami",
+              how: ["AA 3131, gate in the American app", "1h21 to connect in Miami"] },
+            { t: "~2:30 PM", z: "ET", e: "🥟", title: "Lunch · Ku-Va, Miami airport", meal: "Google 4.5 · North Terminal by gate D19", place: "Ku-Va Restaurant & Bar, Miami International Airport",
+              how: ["Order empanadas or a quick Cuban plate to go", "Get to the Lima gate early: it's an international departure"] },
+            { t: "~3:40 PM", z: "ET", e: "✈️", title: "American Miami → Lima",
+              how: ["AA 1307, about 5h50", "Lands 8:30 PM Lima time"] },
+            { t: "~5:30 PM", z: "ET", e: "🍽️", title: "Dinner · on the Lima flight",
+              how: ["Meal service on board", "Sleep after: tomorrow starts at 4:30 AM"] },
+            { t: "8:30 PM", e: "🛂", title: "Land in Lima → immigration",
+              how: ["Immigration, then exit to arrivals (carry-on only, so no bag wait)", "Follow the signs up to the Wyndham Grand walkway"],
+              say: [["¿Dónde está el hotel Wyndham Grand?", "Where's the Wyndham Grand hotel?"]] },
+            { t: "~9:15 PM", e: "🏨", title: "Check in · Wyndham Grand Costa del Sol Lima Airport", place: "Wyndham Grand Costa Del Sol Lima Airport, Callao",
+              how: ["Check in, set two alarms for 4:30 AM", "Pool and spa are open 24 hours if you need to unwind"],
+              say: [["¿Me puede despertar a las cuatro y media, por favor?", "Can you give me a 4:30 wake-up call, please?"]] },
+          ],
+        },
+        {
+          id: "d2", date: [2027, 3, 21], e: "🧂", k: "andes", nav: "Sacred Valley", leg: "⛰️ Sacred Valley · Machu Picchu · Cusco",
+          title: "Into the Sacred Valley",
+          sub: "Fly up to Cusco, then drive down through weavers, circular terraces and salt pans to sleep low in Ollantaytambo.",
+          zone: "Lima → Cusco region · PET",
+          steps: [
+            { t: "4:30 AM", e: "☕", title: "Breakfast · Wyndham Grand's 24/7 bar", meal: "Hotel Google 4.5",
+              how: ["Something quick and light: altitude day"] },
+            { t: "4:50 AM", e: "🚶", title: "Walkway to Departures → SKY check-in",
+              how: ["Upper-level walkway from the hotel straight into Departures", "Check in for SKY, then domestic security"],
+              tip: "If you didn't add a carry-on when you booked, SKY charges for it at the counter." },
+            { t: "6:35 AM", e: "✈️", title: "SKY Lima → Cusco",
+              how: ["H2 5721, about 1h30", "Lands 8:05 AM"],
+              photo: "Window seat for the Andes on the way in." },
+            { t: "8:05 AM", e: "🚐", title: "Meet the Tierra Inka driver",
+              how: ["They meet you in arrivals with a name sign", "Today: Chinchero → Moray → Maras → lunch in Urubamba → hotel in Ollantaytambo"],
+              tip: "Cusco is ~3,400 m but you're heading down to 2,792 m to sleep. Walk slowly and drink water all day.",
+              say: [["Hola, soy Ian. Voy al Hotel Tierra Inka en Ollantaytambo.", "Hi, I'm Ian. I'm going to Hotel Tierra Inka in Ollantaytambo."]] },
+            { t: "9:15 AM", e: "🧶", title: "Chinchero · weavers + Inca ruins", place: "Chinchero, Cusco, Peru", mode: "driving",
+              how: ["Buy the Boleto Turístico Integral here (S/130, 10 days)", "It covers Chinchero, Moray, Ollantaytambo today and Sacsayhuamán on Friday", "Watch a natural-dye weaving demo"],
+              tip: "Cash in soles is easiest at the ticket booths.",
+              say: [["Un boleto turístico integral, por favor.", "One full tourist ticket, please."]] },
+            { t: "10:45 AM", e: "🌀", title: "Moray · circular terraces", place: "Moray, Maras, Peru", mode: "driving",
+              how: ["Boleto Turístico covers it", "Walk the rim slowly: it's high up here"],
+              photo: "From the top rim, the full set of rings like a giant green amphitheater." },
+            { t: "11:45 AM", e: "🧂", title: "Maras salt pans (Salineras)", place: "Salineras de Maras, Peru", mode: "driving",
+              how: ["Separate S/20 entry, cash", "Thousands of pools terraced down the hillside, in use since before the Incas"],
+              say: [["¿Cuánto es la entrada a las salineras?", "How much is entry to the salt pans?"]],
+              photo: "From the upper viewpoint, the pools look like a white-and-pink mosaic." },
+            { t: "1:00 PM", e: "🍽️", title: "Lunch · El Huacatay, Urubamba", meal: "Google 4.5 · 12:30–8 PM, closed Sun", place: "El Huacatay, Arica 620, Urubamba, Peru", mode: "driving",
+              how: ["On the way down to Ollantaytambo"],
+              tip: "Andean trout or the stuffed peppers.",
+              say: [["Una mesa para uno, por favor.", "A table for one, please."], ["¿Qué me recomienda?", "What do you recommend?"]] },
+            { t: "3:00 PM", e: "🏨", title: "Check in · Hotel Tierra Inka", place: "Hotel Tierra Inka Sacred Valley, Ollantaytambo, Peru",
+              how: ["Ask for a packed breakfast for tomorrow's early train"],
+              say: [["¿Me pueden preparar el desayuno para llevar mañana a las seis menos cuarto?", "Can you make me a breakfast to go tomorrow at 5:45?"]] },
+            { t: "3:45 PM", e: "🏯", title: "Ollantaytambo ruins", place: "Ollantaytambo Archaeological Site, Ollantaytambo, Peru",
+              how: ["Walk ~4 min to the plaza, then up to the site entrance", "Boleto Turístico covers it; the site closes around 5 PM", "Climb the big terraces to the Temple of the Sun"],
+              photo: "Golden-hour light on the terraces, and the Pinkuylluna granaries on the mountain opposite." },
+            { t: "6:30 PM", e: "🍽️", title: "Dinner · Chuncho, Plaza de Armas", meal: "Google 4.5 · 12–9 PM", place: "Chuncho, Plaza de Armas, Ollantaytambo, Peru",
+              how: ["On the main plaza"], tip: "Local ingredients, ancestral recipes. Trout deboned at the table." },
+            { t: "8:00 PM", e: "😴", title: "Lay out tomorrow + early bed",
+              how: ["Passport, Machu Picchu ticket, PeruRail ticket, Consettur bus ticket in your phone", "Daypack ≤ 40 × 35 × 20 cm for the ruins", "Alarm 5:30 AM"] },
+          ],
+        },
+        {
+          id: "d3", date: [2027, 3, 22], e: "🏔️", k: "andes", nav: "Machu Picchu",
+          title: "Machu Picchu day",
+          sub: "Glass-roofed train down the gorge, the citadel at 10, then up to Cusco for cuy, pisco and dancing.",
+          zone: "Ollantaytambo → Machu Picchu → Cusco · PET",
+          steps: [
+            { t: "5:45 AM", e: "🥐", title: "Breakfast · Hotel Tierra Inka", meal: "Hotel Google 4.7",
+              how: ["Packed breakfast if the dining room isn't open yet"] },
+            { t: "6:35 AM", e: "🚶", title: "Walk to Ollantaytambo station", place: "Ollantaytambo Train Station, Peru",
+              how: ["~7 min with your carry-on", "PeruRail asks you to be there 30 min before departure"] },
+            { t: "7:05 AM", e: "🚂", title: "PeruRail Vistadome → Machu Picchu",
+              how: ["Panoramic windows, about 1h20", "Arrives Machu Picchu Pueblo (Aguas Calientes) 8:27 AM"],
+              photo: "The Urubamba river roaring next to the tracks as the valley turns to jungle." },
+            { t: "8:30 AM", e: "🧳", title: "Store your carry-on at PeruRail's station",
+              how: ["Free luggage storage at Machu Picchu station (5 AM–10 PM)", "Keep only the daypack: bigger bags aren't allowed inside the ruins"],
+              say: [["¿Dónde está la consigna de equipaje de PeruRail?", "Where's PeruRail's luggage storage?"]] },
+            { t: "8:50 AM", e: "🚌", title: "Consettur bus up to the citadel", place: "Consettur bus stop, Av. Hermanos Ayar, Aguas Calientes, Peru",
+              how: ["Boarding is on Av. Hermanos Ayar, next to the Consettur office", "Show the round-trip ticket you bought online", "25–30 min up the switchbacks"],
+              say: [["¿Dónde se toma el bus a Machu Picchu?", "Where do I catch the bus to Machu Picchu?"]] },
+            { t: "10:00 AM", e: "🏔️", title: "Machu Picchu · Circuit 2A", place: "Machu Picchu, Peru",
+              how: ["Passport + ticket at the gate, meet your official guide", "Circuit 2A: the full classic loop through the city", "About 2½–3 hours"],
+              photo: "The postcard shot with Huayna Picchu behind the citadel, from the upper platform on 2A. Selfie with a llama if one wanders by 🦙." },
+            { t: "12:45 PM", e: "🚌", title: "Bus back down to town",
+              how: ["Same Consettur stop at the entrance"] },
+            { t: "1:15 PM", e: "🍽️", title: "Lunch · Chullos Peruvian Kitchen", meal: "Google 4.8 · 10 AM–10 PM", place: "Chullos Peruvian Kitchen, Imperio de los Incas 612, Aguas Calientes, Peru",
+              how: ["On Imperio de los Incas, along the river"], tip: "Ask for a riverside table. Ceviche, then grilled alpaca or trout." },
+            { t: "2:45 PM", e: "🧳", title: "Collect your bag", how: ["Back to PeruRail's storage at the station"] },
+            { t: "3:20 PM", e: "🚂", title: "PeruRail bimodal → Cusco (Wanchaq)",
+              how: ["Train to Ollantaytambo", "Then PeruRail's bus to Wanchaq station in Cusco", "Arrives about 7:30 PM"],
+              tip: "January–April every PeruRail trip to Cusco runs as train + bus on one ticket." },
+            { t: "7:30 PM", e: "🏨", title: "Walk to Novotel Cusco + check in", place: "Novotel Cusco, Calle San Agustín 239, Cusco, Peru",
+              how: ["~20 min up Av. El Sol, slowly: you're at 3,400 m now"],
+              say: [["Un mate de coca, por favor.", "A coca tea, please."]] },
+            { t: "8:30 PM", e: "🍽️", title: "Dinner · Pachapapa, San Blas", meal: "Google 4.7 · 12–10 PM", place: "Pachapapa, Carmen Bajo 120, Cusco, Peru",
+              how: ["Walk ~8 min uphill into San Blas"],
+              tip: "Whole oven-roasted cuy takes about an hour: order it the moment you sit down. The alpaca is the other move." },
+            { t: "10:00 PM", e: "🍸", title: "Pisco cocktails · Museo del Pisco", place: "Museo del Pisco, Santa Catalina Ancha 398, Cusco, Peru",
+              how: ["2 min from the hotel", "Live music, pisco sours and flights until about 11 PM"],
+              flirt: true },
+            { t: "11:00 PM", e: "💃", title: "Dancing · Mama Africa", place: "Mama Africa, Plaza de Armas, Cusco, Peru",
+              how: ["On the Plaza de Armas", "Walk ~6 min back to the Novotel"],
+              spicy: "Not officially gay, but the most gay-friendly dance floor in Cusco: Latin pop all night. Cusco is conservative, so read the room. Easy on the drinks: alcohol hits harder at altitude.",
+              flirt: true },
+          ],
+        },
+        {
+          id: "d4", date: [2027, 3, 23], e: "☀️", k: "andes", nav: "Cusco → Lima",
+          title: "Cusco morning, Lima night",
+          sub: "Temple of the Sun, giant Inca walls, lunch on the plaza, then back down to the coast.",
+          zone: "Cusco → Lima · PET",
+          steps: [
+            { t: "7:30 AM", e: "🥞", title: "Breakfast · Jack's Café", meal: "Google 4.6 · from 7 AM", place: "Jack's Café, Ruinas 493, Cusco, Peru",
+              how: ["Walk ~3 min"], tip: "French toast and a big coffee. No laptops allowed, so it moves fast." },
+            { t: "8:30 AM", e: "☀️", title: "Qorikancha · Temple of the Sun", place: "Qorikancha, Cusco, Peru",
+              how: ["Walk ~8 min down Av. El Sol", "Separate ticket at the door (not on the Boleto)"],
+              photo: "Perfect Inca stonework with a Spanish church built right on top of it." },
+            { t: "9:45 AM", e: "🏯", title: "Sacsayhuamán", place: "Sacsayhuamán, Cusco, Peru",
+              how: ["Walk ~25 min uphill from the Plaza de Armas: go slow, rest often", "Boleto Turístico covers it"],
+              photo: "The zig-zag walls with boulders taller than you, then the whole red-roofed city from the top." },
+            { t: "11:45 AM", e: "📸", title: "Plaza de Armas photo walk", place: "Plaza de Armas, Cusco, Peru",
+              how: ["Walk back down", "Cathedral, arcades, mountains behind"],
+              tip: "Vendors will offer massages and paintings: a smiling \"no, gracias\" works." },
+            { t: "12:15 PM", e: "🍽️", title: "Lunch · Morena Peruvian Kitchen", meal: "Google 4.7 · from 12 PM", place: "Morena Peruvian Kitchen, Portal Harinas 181, Cusco, Peru",
+              how: ["Right on the plaza (Portal Harinas 181)"], tip: "Reserve. Get the cacao dessert." },
+            { t: "1:45 PM", e: "🧳", title: "Bag + hotel transfer to the airport",
+              how: ["Grab your bag at the Novotel", "Hotel transfer to Cusco airport (~20 min): book it when you check in"],
+              say: [["¿Me pueden reservar un traslado al aeropuerto a las dos menos cuarto?", "Can you book me an airport transfer at 1:45?"]] },
+            { t: "4:25 PM", e: "✈️", title: "JetSMART Cusco → Lima",
+              how: ["JA 7028, about 1h40", "Lands 6:05 PM"] },
+            { t: "6:30 PM", e: "🚌", title: "Airport Express Lima to Miraflores", place: "Parque Kennedy, Miraflores, Lima", mode: "transit",
+              how: ["Counter by arrivals exits 2–3", "Ride to the Parque Kennedy stop: 55–90 min with Friday traffic"],
+              say: [["¿Este bus para en el Parque Kennedy?", "Does this bus stop at Parque Kennedy?"]] },
+            { t: "~8:00 PM", e: "🏨", title: "Check in · INNSiDE by Meliá Miraflores", place: "INNSiDE by Meliá Lima Miraflores",
+              how: ["2 min from the bus stop"] },
+            { t: "8:30 PM", e: "🐟", title: "Dinner · Punto Azul", meal: "Google 4.6 · Fri till midnight", place: "Punto Azul, Calle San Martín 595, Miraflores, Lima",
+              how: ["Walk ~6 min to Calle San Martín 595"],
+              tip: "Lima's most loved cevichería. Ceviche + pulpo al olivo. Queues are first come, first served.",
+              say: [["Un ceviche clásico y un pulpo al olivo, por favor.", "A classic ceviche and an octopus in olive sauce, please."]] },
+            { t: "10:00 PM", e: "🃏", title: "Deck check + bed",
+              how: ["Sleeve check, decklist, charge everything", "Buy a Metropolitano card at Ricardo Palma station if you pass it (you'll need one for the buses)"] },
+          ],
+        },
+        {
+          id: "d5", date: [2027, 3, 24], e: "⚡", k: "poke", nav: "Lima Special · Day 1", leg: "⚡ Lima · Pokémon weekend",
+          title: "Lima Special · Day 1",
+          sub: "Swiss rounds at the Jockey, pollo a la brasa, then a Miraflores night out.",
+          zone: "Lima · PET",
+          steps: [
+            { t: "6:45 AM", e: "☕", title: "Breakfast · Milenaria Café", meal: "Google 4.5 · opens 6:30 AM", place: "Milenaria Cafe, Calle Alcanfores 350 B, Miraflores, Lima",
+              how: ["Walk ~3 min"], tip: "Real breakfast: long day of rounds." },
+            { t: "7:20 AM", e: "🚌", title: "Buses to the Jockey Exhibition Center", place: "Jockey Exhibition Center, Santiago de Surco, Lima", mode: "transit",
+              how: ["Open Google Maps → Transit to \"Jockey Exhibition Center\"", "Usually: Corredor Azul north up Av. Arequipa", "Change at Av. Javier Prado to a Corredor Rojo bus east (toward La Molina)", "Get off by Jockey Plaza / the racetrack and walk to Puerta 1", "About 50–60 min"],
+              say: [["¿Este bus pasa por el Jockey Plaza?", "Does this bus go past Jockey Plaza?"], ["Bajo en el Jockey, por favor.", "I'm getting off at the Jockey, please."]] },
+            { t: "8:30 AM", e: "⚡", title: "Lima Special Event · Day 1", place: "Jockey Exhibition Center, Santiago de Surco, Lima",
+              how: ["Check in / pick up your badge", "Swiss rounds all day"],
+              tip: "Placeholder times: swap in the real schedule when it's posted.",
+              say: [["¿Dónde es la inscripción del torneo de Pokémon?", "Where's registration for the Pokémon tournament?"], ["¿En qué mesa juego?", "Which table am I at?"], ["¡Buena partida!", "Good game!"]] },
+            { t: "1:00 PM", e: "🍽️", title: "Lunch · Refugio Gastronómico", meal: "Google 4.4 · open from 8 AM", place: "Refugio Gastronómico, Av. Javier Prado Este 4492, Santiago de Surco, Lima",
+              how: ["~12 min walk from the venue", "Food hall: ceviche, sandwiches, picarones"],
+              tip: "If the lunch break is short, eat at the venue instead." },
+            { t: "~8:00 PM", e: "🚌", title: "Buses back to Miraflores", mode: "transit", place: "Parque Kennedy, Miraflores, Lima",
+              how: ["Same route in reverse: Corredor Rojo west, change at Av. Arequipa to the Corredor Azul south"] },
+            { t: "9:15 PM", e: "🍗", title: "Dinner · Tori Pollería", meal: "Google 4.4 · till 10:30 PM", place: "Tori Pollería Miraflores, Calle José Gálvez 390, Lima",
+              how: ["Walk ~6 min from Parque Kennedy"], tip: "Pollo a la brasa with fries and the yellow ají sauce, plus an Inca Kola." },
+            { t: "10:30 PM", e: "🍹", title: "Drinks · Open Deck Bar", meal: "Google 4.7 · Sat till 2 AM", place: "Open Deck Bar, Av. La Paz 580, Miraflores, Lima",
+              how: ["Walk ~5 min"],
+              spicy: "Queer-friendly terrace with great cocktails. Celebrate (or vent about) your record.",
+              flirt: true },
+            { t: "12:00 AM", e: "🪩", title: "ValeTodo DownTown", meal: "Google 4.1 · Fri + Sat", place: "ValeTodo DownTown, Calle Los Pinos 172, Miraflores, Lima",
+              how: ["Walk ~3 min", "No bag, no cap: the door is strict", "Several dance floors plus drag shows"],
+              spicy: "Made Day 2? Skip this one and go to bed.",
+              flirt: true },
+          ],
+        },
+        {
+          id: "d6", date: [2027, 3, 25], e: "🏛️", k: "poke", nav: "Day 2 / Lima day",
+          title: "Day 2, or old Lima + Barranco",
+          sub: "In the top cut? Same buses as Saturday. If not: catacombs, Barranco, a criollo feast and a fountain light show.",
+          zone: "Lima · PET",
+          alt: "⚡ Made Day 2? Do Saturday's breakfast and bus steps again and play. Everything below is the plan if you didn't.",
+          steps: [
+            { t: "8:30 AM", e: "🥐", title: "Breakfast · Pan Atelier", meal: "Google 4.5 · from 7 AM", place: "Pan Atelier, Calle Cantuarias 167, Miraflores, Lima",
+              how: ["Walk ~3 min"], tip: "Buy a few pastries for tomorrow's 5 AM pickup." },
+            { t: "9:30 AM", e: "🚍", title: "Metropolitano to the Centro", place: "Plaza Mayor, Lima", mode: "transit",
+              how: ["Walk to Ricardo Palma station on Paseo de la República (~10 min)", "Ride north to Jirón de la Unión station", "Walk to the Plaza Mayor"],
+              tip: "Sunday express routes differ: follow Google Maps Transit for which bus to board." },
+            { t: "10:15 AM", e: "🏛️", title: "Plaza Mayor", place: "Plaza Mayor de Lima",
+              how: ["Cathedral, Government Palace, carved wooden balconies"],
+              photo: "The yellow colonial buildings and dark wooden balconies all around the square." },
+            { t: "10:45 AM", e: "💀", title: "San Francisco catacombs", place: "Basílica y Convento de San Francisco de Lima",
+              how: ["Two blocks from the plaza, on Jr. Lampa", "~45 min guided tour in English or Spanish, small entry fee"],
+              photo: "Photos usually aren't allowed inside: shoot the yellow baroque facade out front." },
+            { t: "12:15 PM", e: "🚍", title: "Metropolitano south to Barranco", place: "Isolina, Av. San Martín 101, Barranco, Lima", mode: "transit",
+              how: ["Back to Jirón de la Unión station, ride south to the Barranco stations", "Walk to Av. San Martín 101"] },
+            { t: "1:00 PM", e: "🍽️", title: "Lunch · Isolina", meal: "Google 4.6 · Sun 12–10 PM", place: "Isolina, Av. San Martín 101, Barranco, Lima",
+              how: ["Reserve"], tip: "Criollo home cooking. Portions are huge: ají de gallina is the star." },
+            { t: "2:30 PM", e: "🌉", title: "Bridge of Sighs + Barranco murals", place: "Puente de los Suspiros, Barranco, Lima",
+              how: ["Walk ~5 min", "Hold your breath crossing it for the first time and make a wish", "Walk down the path under the bridge toward the sea"],
+              photo: "Colorful houses and murals on the walk down toward the sea." },
+            { t: "4:00 PM", e: "😴", title: "Rest at the hotel", mode: "transit", place: "INNSiDE by Meliá Lima Miraflores",
+              how: ["Metropolitano north to Ricardo Palma, walk ~10 min"] },
+            { t: "6:30 PM", e: "⛲", title: "Magic Water Circuit", place: "Magic Water Circuit, Parque de la Reserva, Lima", mode: "transit",
+              how: ["Metropolitano north to Estadio Nacional station, short walk to Parque de la Reserva", "Open 3–10 PM, tiny entry fee", "Laser + water show at 7:15 PM"],
+              photo: "Walk through the fountain tunnel, then the light show on the big Fantasy Fountain." },
+            { t: "8:30 PM", e: "🍗", title: "Dinner · Las Canastas", meal: "Google 4.2 · till 11 PM", place: "Las Canastas, Av. Angamos Oeste 599, Miraflores, Lima", mode: "transit",
+              how: ["Metropolitano south to Angamos station", "Walk ~10 min west on Av. Angamos"], tip: "Pollo a la brasa, chaufa rice and a jar of chicha morada." },
+            { t: "10:00 PM", e: "🎒", title: "Pack the daypack for Paracas",
+              how: ["Sunscreen, sunglasses, a jacket for the boat, cash for park taxes", "Alarm 4:15 AM"] },
+          ],
+        },
+        {
+          id: "d7", date: [2027, 3, 26], e: "🏜️", k: "andes", nav: "Paracas + dunes",
+          title: "Sea lions + sand dunes",
+          sub: "Boat out to the Ballestas Islands, then buggies and sandboarding at the Huacachina oasis.",
+          zone: "Lima → Paracas → Ica → Lima · PET",
+          steps: [
+            { t: "~5:00 AM", e: "🚐", title: "Tour pickup in Miraflores",
+              how: ["Exact time and meeting point are on your voucher", "About 3½ hours to Paracas"] },
+            { t: "5:15 AM", e: "🥐", title: "Breakfast · Pan Atelier pastries on the bus", meal: "Google 4.5 · bought Sunday",
+              how: ["Some tours also stop at a roadside café"] },
+            { t: "~9:30 AM", e: "🦭", title: "Ballestas Islands by boat", place: "Paracas, Peru", mode: "driving",
+              how: ["~2 hour boat trip from the Paracas pier", "Sea lions, Humboldt penguins, thousands of seabirds", "Passes the giant Candelabra geoglyph on the cliff"],
+              tip: "Park taxes (about S/16 in Paracas, S/4 in Huacachina) are often not included: bring soles.",
+              photo: "The Candelabra carved into the sand cliff, then sea lions piled on the rocks." },
+            { t: "11:30 AM", e: "🛍️", title: "Free time on the Paracas boardwalk",
+              how: ["Bathrooms, coffee, crafts"] },
+            { t: "~1:00 PM", e: "🌮", title: "Lunch · The Tiki Backyard, Huacachina", meal: "Google 4.7 · 6 AM–11 PM", place: "The Tiki Backyard Huacachina, Malecón José Picasso Peratta 129, Huacachina, Peru",
+              how: ["On the oasis boardwalk", "Ask your guide how long the stop is"], tip: "Chicken chaufa, and the chocolate cake." },
+            { t: "~2:30 PM", e: "🏜️", title: "Dune buggy + sandboarding", place: "Huacachina, Ica, Peru",
+              how: ["Hold on tight: the buggies fly over the crests", "Sandboard lying down on your stomach, feet behind"],
+              photo: "From the top of the dunes, the green lagoon and palm trees tiny below you." },
+            { t: "~5:00 PM", e: "🍷", title: "Pisco + wine tasting at a bodega",
+              how: ["Most of these tours stop at an Ica winery on the way back"] },
+            { t: "~10:00 PM", e: "🚐", title: "Drop-off in Miraflores", how: ["Long day: nap on the bus"] },
+            { t: "10:15 PM", e: "🍽️", title: "Dinner · Grano Dorado", meal: "Google 4.8 · till 11:30 PM", place: "Grano Dorado, Calle Schell 371 A, Miraflores, Lima",
+              how: ["Walk ~3 min from the hotel"], tip: "Lomo saltado and a cold drink, then bed." },
+          ],
+        },
+        {
+          id: "d8", date: [2027, 3, 27], e: "🌿", k: "", nav: "Fly + Central",
+          title: "Fly over the cliffs, eat at Central",
+          sub: "Paragliding off Miraflores, the big tasting lunch in Barranco, sunset on the Malecón, red-eye home.",
+          zone: "Lima (PET) → DC (EDT)",
+          steps: [
+            { t: "8:30 AM", e: "☕", title: "Breakfast · Savannah Café", meal: "Google 4.7 · from 8 AM", place: "Savannah Café, Calle San Martín 386, Miraflores, Lima",
+              how: ["Walk ~6 min"], tip: "Hazelnut croissant and alfajores. Keep it light: Central at 12:45." },
+            { t: "9:30 AM", e: "🧳", title: "Check out, leave your bag at INNSiDE",
+              say: [["¿Me pueden guardar la maleta hasta las ocho de la noche?", "Can you keep my bag until 8 PM?"]] },
+            { t: "10:30 AM", e: "🪂", title: "Paragliding over the Costa Verde", place: "Parque Raimondi, Miraflores, Lima",
+              how: ["Tandem flight with a pilot, 10–15 min over the cliffs and the ocean", "Meeting point is on your booking (most launch from the Miraflores clifftops by Parque Raimondi)", "Usually ~$55–85 with an HD video"],
+              tip: "It's wind-dependent: book the week of and keep the time flexible.",
+              photo: "The cliffs, the beaches and Lima's skyline from above the Pacific." },
+            { t: "12:00 PM", e: "🚍", title: "Metropolitano to Barranco", place: "Central, Av. Pedro de Osma 301, Barranco, Lima", mode: "transit",
+              how: ["Ricardo Palma station, south to the Barranco stations", "Walk to Av. Pedro de Osma 301"] },
+            { t: "12:45 PM", e: "🌿", title: "Lunch · Central", meal: "Google 4.6 · lunch seating 12:45 PM, closed Sun", place: "Central, Av. Pedro de Osma 301, Barranco, Lima",
+              how: ["Walk through the garden first", "The tasting menu travels through Peru by altitude, from the ocean to the high Andes", "Plan on about 3 hours"],
+              tip: "Book as soon as reservations for late April open." },
+            { t: "4:00 PM", e: "🚍", title: "Back to Miraflores", mode: "transit", place: "Parque del Amor, Miraflores, Lima",
+              how: ["Metropolitano north to Ricardo Palma", "Walk ~15 min to the Malecón"] },
+            { t: "5:30 PM", e: "🌅", title: "Sunset · Parque del Amor + Larcomar", place: "Parque del Amor, Miraflores, Lima",
+              how: ["Mosaic benches and the giant kissing statue", "Walk along the Malecón to Larcomar, the shopping center built into the cliff"],
+              photo: "Sun dropping into the Pacific around 6 PM, with paragliders still in the air." },
+            { t: "7:00 PM", e: "🍽️", title: "Dinner · Homemade", meal: "Google 4.5 · till 9 PM", place: "Homemade, Revett 259, Miraflores, Lima",
+              how: ["Walk ~10 min"], tip: "Light after Central: a sandwich and the pistachio brownie." },
+            { t: "8:00 PM", e: "🚌", title: "Bag + Airport Express to the airport", place: "Jorge Chávez International Airport, Lima", mode: "transit",
+              how: ["Collect your bag at INNSiDE", "Airport Express from the Parque Kennedy stop: 55–90 min"],
+              say: [["¿A qué hora sale el próximo bus al aeropuerto?", "What time is the next bus to the airport?"]] },
+            { t: "11:45 PM", e: "✈️", title: "American Lima → Miami",
+              how: ["AA 988 overnight", "3h21 in Miami, then AA 1612 to DCA"] },
+            { t: "12:43 PM", z: "Wed ET", e: "🚇", title: "Land at DCA → Metro home", place: "Tysons, VA", mode: "transit",
+              how: ["Blue Line toward Downtown Largo to Rosslyn", "Silver Line to your Tysons stop", "Order lunch, unpack, nap 🦙"] },
+          ],
+        },
+      ];
+
+      // done ticks, saved on this phone
+      let done = {};
+      try { done = JSON.parse(localStorage.getItem("peru27-done") || "{}") || {}; } catch (e) { done = {}; }
+      const save = () => { try { localStorage.setItem("peru27-done", JSON.stringify(done)); } catch (e) {} };
+
+      const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const now = new Date();
+      const todayKey = [now.getFullYear(), now.getMonth(), now.getDate()].join("-");
+      let opened = false;
+
+      const pairs = (list) => list.map(p => `<b>${p[0]}</b> — ${p[1]}`).join("<br>");
+
+      document.getElementById("daynav").innerHTML = DAYS.map(d => {
+        const dt = new Date(Date.UTC(...d.date));
+        return `<a class="day ${d.k}" href="#${d.id}" data-go="${d.id}"><div class="d">${wd[dt.getUTCDay()]} ${mo[dt.getUTCMonth()]} ${dt.getUTCDate()}</div><div class="e">${d.e}</div><div class="n">${d.nav}</div></a>`;
+      }).join("");
+
+      document.getElementById("plan").innerHTML = DAYS.map(d => {
+        const dt = new Date(Date.UTC(...d.date));
+        const isToday = d.date.join("-") === todayKey;
+        if (isToday) opened = true;
+        const steps = d.steps.map((s, j) => {
+          const key = d.id + "-" + j;
+          const notes = [
+            s.say ? `<div class="note say">🗣️ ${pairs(s.say)}</div>` : "",
+            s.tip ? `<div class="note">💡 ${s.tip}</div>` : "",
+            s.photo ? `<div class="note">📸 ${s.photo}</div>` : "",
+            s.spicy ? `<div class="note">🔥 ${s.spicy}</div>` : "",
+            s.flirt ? `<div class="note flirt">💋 ${pairs(FLIRT)}</div>` : "",
+          ].join("");
+          return `<li class="step${done[key] ? " done" : ""}" data-key="${key}">
+            <div class="tm">${s.t}${s.z ? `<small>${s.z}</small>` : ""}</div>
+            <div>
+              <h3>${s.e} ${s.title}</h3>
+              ${s.meal ? `<span class="meal">⭐ ${s.meal}</span>` : ""}
+              ${s.how ? `<ol class="how">${s.how.map(h => `<li>${h}</li>`).join("")}</ol>` : ""}
+              ${notes}
+              <div class="act">
+                ${s.place ? `<a class="btn go" href="${maps(s.place, s.mode)}" target="_blank" rel="noopener">🗺️ Maps</a>` : ""}
+                <button class="btn tick" type="button">✓ Done</button>
+              </div>
+            </div>
+          </li>`;
+        }).join("");
+        return `${d.leg ? `<div class="leg">${d.leg}</div><div style="height:10px"></div>` : ""}
+          <details class="plan" id="${d.id}"${isToday ? " open" : ""}>
+            <summary>${wd[dt.getUTCDay()]} ${mo[dt.getUTCMonth()]} ${dt.getUTCDate()} · ${d.e} ${d.title}<span class="sub">${d.sub}</span></summary>
+            <span class="zone">🕒 ${d.zone}</span>
+            ${d.alt ? `<div class="alt">${d.alt}</div>` : ""}
+            <ol class="steps">${steps}</ol>
+          </details>`;
+      }).join("");
+
+      if (!opened) document.getElementById("d1").open = true;
+
+      document.getElementById("plan").addEventListener("click", ev => {
+        const b = ev.target.closest(".btn.tick");
+        if (!b) return;
+        const li = b.closest(".step");
+        const key = li.dataset.key;
+        done[key] = !done[key];
+        if (!done[key]) delete done[key];
+        li.classList.toggle("done", !!done[key]);
+        save();
+      });
+
+      document.getElementById("daynav").addEventListener("click", ev => {
+        const a = ev.target.closest("a[data-go]");
+        if (!a) return;
+        const el = document.getElementById(a.dataset.go);
+        if (el) el.open = true;
+      });
+
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const n = Math.round((Date.UTC(2027, 3, 24) - today) / 864e5);
+      document.getElementById("count").textContent =
+        n > 1 ? `⏳ ${n} days to the Lima Special` : n === 1 ? "⚡ Lima Special is tomorrow!" : n === 0 || n === -1 ? "⚡ Tournament day!!" : n >= -4 ? "🦙 ¡Buen viaje!" : "🦙 It happened";
+    })();
+  </script>
+</body>
+</html>
